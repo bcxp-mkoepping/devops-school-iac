@@ -48,13 +48,23 @@ Sie laufen nach einigen Stunden ab.
    - `src/shared-resources-do-not-change/02_state_bucket.tf`
    - `src/workdir/01_provider.tf`
    - lokal in `src/solution/01_provider.tf`
-2. **Gemeinsame Infrastruktur ausrollen**: `just shared-plan` prüfen, dann `just shared-apply`.
+2. **Versionen aktualisieren**: Terraform und Provider auf die neueste stabile Version heben
+   (kann Claude übernehmen: "Terraform und Provider auf die neueste stabile Version").
+   - `required_version` und Provider-Versionen in allen `src/*/01_provider.tf` anpassen (inkl. lokaler `solution`),
+     ebenso die Versionsangabe oben unter "Voraussetzungen".
+   - Release Notes auf Breaking Changes prüfen, vor allem bei einem Major-Sprung des AWS-Providers.
+   - Lokal Terraform aktualisieren (Admin-PowerShell): `choco upgrade terraform --version <version>`.
+   - In `src/workdir` und `src/solution` einmal `terraform init -upgrade` ausführen
+     (`just shared-plan` erledigt das für die Shared Resources).
+   - Versionsangaben in den Folien (Installationsanleitung für Teilnehmer) anpassen.
+     Die Teilnehmer brauchen exakt die gepinnte Terraform-Version.
+3. **Gemeinsame Infrastruktur ausrollen**: `just shared-plan` prüfen, dann `just shared-apply`.
    Legt an: Netzwerk (Default-VPC, Internet Gateway, Route, Security Group), State-Bucket der Teilnehmer
    und den IAM-User `devops-iac-participants` mit Admin-Rechten und Access Key.
-3. **Teilnehmer-Credentials abholen**: `apply` schreibt sie nach
+4. **Teilnehmer-Credentials abholen**: `apply` schreibt sie nach
    `src/shared-resources-do-not-change/participant-credentials.txt` (gitignored, wird beim `destroy` gelöscht).
    Von dort in die Folien übernehmen. Alle Teilnehmer nutzen denselben Key.
-4. **Repo prüfen**: `src/workdir/` ist im Ausgangszustand (State-Key `participants/maxi.musterfrau/...`, keine `02_ec2.tf`).
+5. **Repo prüfen**: `src/workdir/` ist im Ausgangszustand (State-Key `participants/maxi.musterfrau/...`, keine `02_ec2.tf`).
 
 ## Während der Schulung
 
