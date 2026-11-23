@@ -1,6 +1,12 @@
 {
   "permissions": {
     "allow": [
+      "Bash(just check*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
       "Bash(terraform fmt*)",
       "Bash(terraform validate*)",
       "Bash(terraform init*)",
@@ -12,17 +18,13 @@
       "Bash(terraform -chdir=* init*)",
       "Bash(terraform -chdir=* plan*)",
       "Bash(terraform -chdir=* test*)",
+      "PowerShell(just check*)",
       "PowerShell(terraform fmt*)",
       "PowerShell(terraform validate*)",
       "PowerShell(terraform init*)",
       "PowerShell(terraform plan*)",
       "PowerShell(terraform test*)",
-      "PowerShell(terraform version*)",
-      "Bash(git status*)",
-      "Bash(git diff*)",
-      "Bash(git log*)",
-      "Bash(git add*)",
-      "Bash(git commit*)"
+      "PowerShell(terraform version*)"
     ],
     "ask": [
       "Edit(/src/shared-resources-do-not-change/**)"
