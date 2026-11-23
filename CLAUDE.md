@@ -25,8 +25,10 @@ Mehrere Trainer pflegen das Repo gemeinsam.
 ## Umgebung
 
 - Ein AWS-Account nur für die Schulung, Region `eu-central-1`.
-- Teilnehmer bekommen AWS-Credentials als Umgebungsvariablen (aktuell über die Folien).
+- Alle Teilnehmer teilen sich einen IAM-User mit Admin-Rechten, angelegt in `shared-resources`.
+  Den Access Key bekommen sie als Umgebungsvariablen über die Folien.
 - Nach jeder Schulung wird die Umgebung komplett abgerissen, alle Credentials sind temporär.
+- Vorbereitung und Abbau der Umgebung sind in `TRAINER.md` beschrieben. Bei Änderungen daran mitpflegen.
 - Remote State der Teilnehmer liegt im Bucket `bcxp-devops-iac-<jahr>-035384143302-remote-state`,
   ein Key pro Teilnehmer. Der Bucket wird in `shared-resources` angelegt.
 - Terraform- und Provider-Versionen sind exakt gepinnt, damit alle Teilnehmer denselben Stand haben.
