@@ -8,11 +8,11 @@ terraform {
         key      = "shared/terraform.tfstate"
         region   = "eu-central-1"
     }
-    required_version = "= 1.14.0"
+    required_version = "= 1.17.2"
     required_providers {
         aws = {
             source  = "hashicorp/aws"
-            version = "~>6.21.0"
+            version = "~>6.73.0"
         }
         local = {
             source  = "hashicorp/local"

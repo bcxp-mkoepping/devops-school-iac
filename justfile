@@ -30,12 +30,12 @@ whoami:
 
 # Plan the shared course infrastructure
 shared-plan:
-    terraform -chdir={{shared}} init
+    terraform -chdir={{shared}} init -upgrade
     terraform -chdir={{shared}} plan
 
 # Roll out the shared course infrastructure (before the course)
 shared-apply:
-    terraform -chdir={{shared}} init
+    terraform -chdir={{shared}} init -upgrade
     terraform -chdir={{shared}} apply
 
 # Tear down the shared course infrastructure (after the course)

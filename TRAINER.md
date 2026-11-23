@@ -5,7 +5,7 @@ Die wiederkehrenden Befehle liegen als Rezepte im `justfile`, `just` zeigt alle 
 
 ## Voraussetzungen
 
-- Terraform in der Version, die in `src/*/01_provider.tf` gepinnt ist (aktuell `1.14.0`).
+- Terraform in der Version, die in `src/*/01_provider.tf` gepinnt ist (aktuell `1.17.2`).
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) und [just](https://github.com/casey/just).
 - Der S3-Bucket `bcxp-devops-iac-035384143302-remote-state` existiert. Er enthält den State der Shared Resources
   und wird nicht per Terraform verwaltet (Henne-Ei-Problem), sondern wurde einmalig von Hand angelegt.
