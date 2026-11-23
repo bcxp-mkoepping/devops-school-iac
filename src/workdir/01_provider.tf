@@ -7,7 +7,7 @@ provider "aws" {
 
 terraform {
     backend "s3" {
-        bucket   = "bcxp-devops-iac-2024-035384143302-remote-state"
+        bucket   = "bcxp-devops-iac-2026-035384143302-remote-state"
         key      = "participants/maxi.musterfrau/terraform.tfstate" # TODO change to your own name!
         region   = "eu-central-1"
     }

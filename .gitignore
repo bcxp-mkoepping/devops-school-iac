@@ -1,4 +1,12 @@
+# IDE
 .idea
+*.iml
+
+# Terraform
 **/.terraform
 **/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+
+# Musterloesung nur lokal beim Trainer
 src/solution
