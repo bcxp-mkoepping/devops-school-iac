@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(terraform fmt*)",
+      "Bash(terraform validate*)",
+      "Bash(terraform init*)",
+      "Bash(terraform plan*)",
+      "Bash(terraform test*)",
+      "Bash(terraform version*)",
+      "Bash(terraform -chdir=* fmt*)",
+      "Bash(terraform -chdir=* validate*)",
+      "Bash(terraform -chdir=* init*)",
+      "Bash(terraform -chdir=* plan*)",
+      "Bash(terraform -chdir=* test*)",
+      "PowerShell(terraform fmt*)",
+      "PowerShell(terraform validate*)",
+      "PowerShell(terraform init*)",
+      "PowerShell(terraform plan*)",
+      "PowerShell(terraform test*)",
+      "PowerShell(terraform version*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)"
+    ],
+    "ask": [
+      "Edit(/src/shared-resources-do-not-change/**)"
+    ],
+    "deny": [
+      "Bash(terraform *apply*)",
+      "Bash(terraform *destroy*)",
+      "Bash(terraform *state *)",
+      "Bash(terraform *import*)",
+      "Bash(terraform *taint*)",
+      "Bash(terraform *force-unlock*)",
+      "PowerShell(terraform *apply*)",
+      "PowerShell(terraform *destroy*)",
+      "PowerShell(terraform *state *)",
+      "PowerShell(terraform *import*)",
+      "PowerShell(terraform *taint*)",
+      "PowerShell(terraform *force-unlock*)",
+      "Read(~/.aws/**)",
+      "Read(**/*.tfstate)",
+      "Read(**/*.tfstate.*)"
+    ]
+  }
+}
