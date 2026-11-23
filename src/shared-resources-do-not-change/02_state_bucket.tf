@@ -2,6 +2,9 @@
 # Shared resources keep their own state in the bucket without a year (see 01_provider.tf).
 resource "aws_s3_bucket" "participants_state" {
   bucket = "bcxp-devops-iac-2026-035384143302-remote-state"
+
+  # Allows tearing down the environment after the course although participants' state files remain.
+  force_destroy = true
 }
 
 # Versioning allows restoring a participant's state file if it gets corrupted or deleted.

@@ -48,9 +48,6 @@ Vorbereitung, Durchführung und Abbau der Schulungsumgebung für den IaC-Teil.
    terraform destroy
    ```
    Damit sind auch der Teilnehmer-User und sein Access Key gelöscht.
-
-## Offen
-
-- Der State-Bucket der Teilnehmer ist nach der Schulung nicht leer (State-Dateien, Versionen),
-  daher schlägt `terraform destroy` für ihn fehl. Entweder vorher leeren oder `force_destroy = true` setzen.
-- Klären, wie die Umgebung bisher "geplättet" wird (manuell, aws-nuke, Account-Wechsel?) und hier dokumentieren.
+   Der State-Bucket der Teilnehmer wird samt Inhalt gelöscht (`force_destroy`),
+   deshalb vorher sicherstellen, dass keine Teilnehmer-Ressourcen mehr laufen (Schritt 1).
+   Danach lassen sie sich nicht mehr per Terraform abräumen.
