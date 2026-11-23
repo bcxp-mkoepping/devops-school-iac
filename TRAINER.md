@@ -17,19 +17,11 @@ Portal: https://bettercallpaul.awsapps.com/start/#/
 
 ### Einmalig: SSO-Profil einrichten
 
-`just sso-setup` fragt interaktiv ab:
+`just sso-setup` schreibt das Profil `devops-iac` ohne Rückfragen in `~/.aws/config`
+(Start-URL, Account `035384143302`, Region `eu-central-1`). Andere Profile bleiben unverändert.
 
-| Frage | Antwort |
-|---|---|
-| SSO session name | `devops-iac` |
-| SSO start URL | `https://bettercallpaul.awsapps.com/start` |
-| SSO region | Region des Identity Centers (noch zu prüfen, vermutlich `eu-central-1`) |
-| SSO registration scopes | Vorgabe übernehmen |
-| Account / Rolle | Im Browser bzw. der Liste den Account `035384143302` und die Admin-Rolle wählen |
-| CLI default client Region | `eu-central-1` |
-| CLI default output format | Vorgabe übernehmen |
-
-Das Profil heißt `devops-iac` und wird in `~/.aws/config` gespeichert.
+Rolle und SSO-Region sind mit `AdministratorAccess` und `eu-central-1` vorbelegt (noch zu bestätigen).
+Abweichende Werte lassen sich mitgeben: `just sso-setup <rolle> <sso-region>`.
 
 ### Vor jeder Sitzung
 

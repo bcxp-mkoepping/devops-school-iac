@@ -11,9 +11,14 @@ export AWS_PROFILE := profile
 default:
     @just --list
 
-# One-time setup of the SSO profile (interactive, see TRAINER.md for the answers)
-sso-setup:
-    aws configure sso --profile {{profile}}
+# One-time setup of the SSO profile in ~/.aws/config (other profiles stay untouched)
+sso-setup role="AdministratorAccess" sso_region="eu-central-1":
+    aws configure set sso_start_url https://bettercallpaul.awsapps.com/start --profile {{profile}}
+    aws configure set sso_region {{sso_region}} --profile {{profile}}
+    aws configure set sso_account_id 035384143302 --profile {{profile}}
+    aws configure set sso_role_name {{role}} --profile {{profile}}
+    aws configure set region eu-central-1 --profile {{profile}}
+    @echo "Profile '{{profile}}' configured. Next: just login"
 
 # Log in via browser; needed again when the SSO session expires
 login:
