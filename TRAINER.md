@@ -4,7 +4,16 @@ Vorbereitung, Durchführung und Abbau der Schulungsumgebung für den IaC-Teil.
 
 ## Voraussetzungen
 
-- Admin-Zugang zum Schulungs-Account `035384143302` (eigene Credentials, nicht der Teilnehmer-Key).
+- Admin-Zugang zum Schulungs-Account `035384143302` über SSO (eigene Credentials, nicht der Teilnehmer-Key):
+  1. Im Portal https://bettercallpaul.awsapps.com/start/#/ anmelden, beim Account auf "Access keys" klicken.
+  2. Entweder die Umgebungsvariablen in das Terminal kopieren, oder den Block für `~/.aws/credentials` dort einfügen.
+     Beim Credentials-Block ist der Profilname der Text in eckigen Klammern (z. B. `[035384143302_AdministratorAccess]`).
+     Terraform findet das Profil nur, wenn es `[default]` heißt oder vorher `AWS_PROFILE` gesetzt wird:
+     `$env:AWS_PROFILE="035384143302_AdministratorAccess"` (PowerShell) bzw. `export AWS_PROFILE=...` (Bash).
+     In `~/.aws/config` ist nichts nötig, die Region steht in `01_provider.tf`.
+  3. Die Credentials laufen nach einigen Stunden ab. Danach den Block im Portal neu kopieren.
+  - Im Trainer-Terminal keine Teilnehmer-Variablen (`AWS_ACCESS_KEY_ID` usw.) gesetzt lassen,
+    sie haben Vorrang vor `AWS_PROFILE`.
 - Terraform in der Version, die in `src/*/01_provider.tf` gepinnt ist (aktuell `1.14.0`).
 - Der S3-Bucket `bcxp-devops-iac-035384143302-remote-state` existiert. Er enthält den State der Shared Resources
   und wird nicht per Terraform verwaltet (Henne-Ei-Problem), sondern einmalig von Hand angelegt.
