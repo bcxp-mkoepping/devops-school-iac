@@ -12,7 +12,7 @@ default:
     @just --list
 
 # One-time setup of the SSO profile in ~/.aws/config (other profiles stay untouched)
-sso-setup role="AdministratorAccess" sso_region="eu-central-1":
+sso-setup role="AWSAdministratorAccess" sso_region="eu-central-1":
     aws configure set sso_start_url https://bettercallpaul.awsapps.com/start --profile {{profile}}
     aws configure set sso_region {{sso_region}} --profile {{profile}}
     aws configure set sso_account_id 035384143302 --profile {{profile}}
@@ -41,8 +41,3 @@ shared-apply:
 # Tear down the shared course infrastructure (after the course)
 shared-destroy:
     terraform -chdir={{shared}} destroy
-
-# Print the participants' credentials for the slides
-credentials:
-    terraform -chdir={{shared}} output -raw participant_credentials_powershell
-    terraform -chdir={{shared}} output -raw participant_credentials_bash

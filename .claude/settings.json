@@ -42,11 +42,10 @@
       "PowerShell(terraform *force-unlock*)",
       "Bash(just *shared-apply*)",
       "Bash(just *shared-destroy*)",
-      "Bash(just *credentials*)",
       "PowerShell(just *shared-apply*)",
       "PowerShell(just *shared-destroy*)",
-      "PowerShell(just *credentials*)",
       "Read(~/.aws/**)",
+      "Read(**/participant-credentials.txt)",
       "Read(**/*.tfstate)",
       "Read(**/*.tfstate.*)"
     ]

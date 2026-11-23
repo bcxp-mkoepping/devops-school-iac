@@ -20,7 +20,7 @@ Portal: https://bettercallpaul.awsapps.com/start/#/
 `just sso-setup` schreibt das Profil `devops-iac` ohne Rückfragen in `~/.aws/config`
 (Start-URL, Account `035384143302`, Region `eu-central-1`). Andere Profile bleiben unverändert.
 
-Rolle und SSO-Region sind mit `AdministratorAccess` und `eu-central-1` vorbelegt (noch zu bestätigen).
+Rolle und SSO-Region sind mit `AWSAdministratorAccess` und `eu-central-1` vorbelegt.
 Abweichende Werte lassen sich mitgeben: `just sso-setup <rolle> <sso-region>`.
 
 ### Vor jeder Sitzung
@@ -51,8 +51,9 @@ Sie laufen nach einigen Stunden ab.
 2. **Gemeinsame Infrastruktur ausrollen**: `just shared-plan` prüfen, dann `just shared-apply`.
    Legt an: Netzwerk (Default-VPC, Internet Gateway, Route, Security Group), State-Bucket der Teilnehmer
    und den IAM-User `devops-iac-participants` mit Admin-Rechten und Access Key.
-3. **Teilnehmer-Credentials abholen** mit `just credentials` und in die Folien übernehmen.
-   Alle Teilnehmer nutzen denselben Key.
+3. **Teilnehmer-Credentials abholen**: `apply` schreibt sie nach
+   `src/shared-resources-do-not-change/participant-credentials.txt` (gitignored, wird beim `destroy` gelöscht).
+   Von dort in die Folien übernehmen. Alle Teilnehmer nutzen denselben Key.
 4. **Repo prüfen**: `src/workdir/` ist im Ausgangszustand (State-Key `participants/maxi.musterfrau/...`, keine `02_ec2.tf`).
 
 ## Während der Schulung

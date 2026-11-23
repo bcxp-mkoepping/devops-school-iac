@@ -14,6 +14,10 @@ terraform {
             source  = "hashicorp/aws"
             version = "~>6.21.0"
         }
+        local = {
+            source  = "hashicorp/local"
+            version = "~>2.9.0"
+        }
     }
 }
 

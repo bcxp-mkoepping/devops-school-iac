@@ -14,19 +14,16 @@ resource "aws_iam_access_key" "participants" {
   user = aws_iam_user.participants.name
 }
 
-# Ready-to-paste snippets for the slides.
-# Show with: terraform output -raw participant_credentials_powershell (or _bash)
-output "participant_credentials_powershell" {
-  sensitive = true
-  value     = <<-EOT
+# Ready-to-paste snippets for the slides, written next to this file (gitignored).
+# Created on apply and removed on destroy.
+resource "local_sensitive_file" "participant_credentials" {
+  filename = "${path.module}/participant-credentials.txt"
+  content  = <<-EOT
+    # PowerShell
     $env:AWS_ACCESS_KEY_ID="${aws_iam_access_key.participants.id}"
     $env:AWS_SECRET_ACCESS_KEY="${aws_iam_access_key.participants.secret}"
-  EOT
-}
 
-output "participant_credentials_bash" {
-  sensitive = true
-  value     = <<-EOT
+    # Bash
     export AWS_ACCESS_KEY_ID="${aws_iam_access_key.participants.id}"
     export AWS_SECRET_ACCESS_KEY="${aws_iam_access_key.participants.secret}"
   EOT
