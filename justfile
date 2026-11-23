@@ -28,6 +28,12 @@ login:
 whoami:
     aws sts get-caller-identity
 
+# Check formatting and validate the configurations (directories must be initialized)
+check:
+    terraform fmt -check -recursive src
+    terraform -chdir={{shared}} validate
+    terraform -chdir=src/workdir validate
+
 # Plan the shared course infrastructure
 shared-plan:
     terraform -chdir={{shared}} init -upgrade

@@ -51,7 +51,8 @@ Gegenvorschläge sind willkommen, aber als Vorschlag an den Trainer, nicht als �
 ## Arbeitsweise
 
 - Nie `terraform apply`, `destroy` oder `state`-Befehle ausführen. `fmt`, `validate` und `plan` sind in Ordnung.
-- Nach Änderungen an `.tf`-Dateien `terraform fmt` und `terraform validate` im betroffenen Verzeichnis ausführen.
+- Nach Änderungen an `.tf`-Dateien `terraform fmt -recursive src` und anschließend `just check` ausführen.
+  `just check` muss fehlerfrei durchlaufen, bevor committet wird.
 
 ## Git
 
