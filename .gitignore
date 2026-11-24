@@ -13,3 +13,7 @@ participant-credentials.txt
 
 # Musterloesung nur lokal beim Trainer
 src/solution
+
+# Claude Code
+CLAUDE.md
+.claude
