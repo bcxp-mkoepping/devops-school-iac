@@ -17,3 +17,6 @@ src/solution
 # Claude Code
 CLAUDE.md
 .claude
+
+# Trainer-only documentation, kept locally
+TRAINER.md
