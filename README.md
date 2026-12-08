@@ -11,7 +11,7 @@ Gearbeitet wird in `src/workdir`. Alles Weitere steht auf den Folien der Schulun
 | Branch | Inhalt |
 |---|---|
 | `main` | Teilnehmermaterial: `src/workdir` (Startpunkt der Übungen) und `src/shared-resources-do-not-change` (gemeinsame Infrastruktur) |
-| `main-trainer` | Alles aus `main`, dazu das Trainermaterial: `TRAINER.md`, Musterlösung (`src/solution`), Folien (`.trainer/2026-slidev`), Todo-Liste (`.trainer/2025-pptx`), `CLAUDE.md` |
+| `main-trainer` | Alles aus `main`, dazu das Trainermaterial: `TRAINER.md`, Musterlösung (`src/solution`), Folien (`.trainer/2026-slidev`), Todo-Liste (`.trainer/todos.md`), `CLAUDE.md` |
 
 Das Repository ist öffentlich, also auch `main-trainer`. Für die Arbeit damit gelten diese Regeln:
 
